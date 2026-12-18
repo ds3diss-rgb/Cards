@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#17151b">
+  <meta name="description" content="Самоген: Хроники — карточное приключение с нейросетевыми наградами.">
+  <title>Самоген: Хроники</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+<main>
+  <header>
+    <h1>САМОГЕН</h1>
+    <p class="subtitle">ХРОНИКИ · 0.4.1</p>
+  </header>
+  <section id="enemy" aria-label="Противник"></section>
+  <section id="stats" aria-label="Характеристики героя"></section>
+  <p id="log" role="status" aria-live="polite"></p>
+  <section id="generation" hidden aria-label="Нейросетевая награда">
+    <p id="ai-status" role="status" aria-live="polite"></p>
+    <button id="retry-ai" type="button" hidden>Повторить генерацию</button>
+  </section>
+  <h2 id="hand-title" class="section-title">Твои карты</h2>
+  <section id="hand" aria-labelledby="hand-title"></section>
+  <button id="end" type="button">Завершить ход</button>
+  <p id="deckinfo"></p>
+  <details class="rules">
+    <summary>Как играть</summary>
+    <p>Нажми карту, чтобы сыграть её. Число в левом углу — стоимость энергии. Каждый ход у тебя 3 энергии и 5 карт. Броня действует до следующего хода.</p>
+    <p>Под противником видно, сколько урона он готовит. После победы выбери одну награду. Третья карта заменится картой с меткой «ИИ», когда нейросеть закончит генерацию. Можно выбрать обычную награду сразу.</p>
+    <p>Огонь, яд и слуги наносят урон в конце твоего хода. Огонь уменьшается на 2, яд — на 1. Лёд ослабляет следующую атаку. Каждые 4 заряда молнии дают 8 урона. Контратака срабатывает на удар врага, даже если его поглотила броня. Для магии крови должно оставаться хотя бы 1 здоровье после оплаты.</p>
+    <p>Картинки пока векторные. Метка «ИИ» относится к названию и характеристикам карты. Новые награды используют семь существующих механик.</p>
+  </details>
+  <footer>
+    <p id="connection">Проверяем подключение…</p>
+    <p id="save-status">Забег сохраняется на этом устройстве.</p>
+    <button id="new-run" type="button" class="quiet">Новый забег</button>
+  </footer>
+  <noscript>Для игры нужно включить JavaScript в браузере.</noscript>
+</main>
+</body>
+</html>
